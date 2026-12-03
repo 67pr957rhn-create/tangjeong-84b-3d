@@ -767,6 +767,7 @@ function computeLayout(st){
     out.dims.push({x0:xAlpha1 - 0.30, z0:zN0, x1:xAlpha1 - 0.30, z1:zAlpha1, text:'3,000', vert:true});
     out.dims.push({x0:xCare0 + 0.15, z0:zEnt1 - 0.18, x1:xCare1 - 0.15, z1:zEnt1 - 0.18, text:'케어룸(팬트리+욕실1) ' + mm(BASE.careW), vert:false});
     out.dims.push({x0:xW + 4.20, z0:zH0 + 0.02, x1:xW + 4.20, z1:zH1, text:'복도 폭 1,200', vert:true});
+    out.dims.push({x0:xW, z0:zH1 - 0.22, x1:xW + 11.20, z1:zH1 - 0.22, text:'복도 11,200 (현관~안방 입구)', vert:false});
     out.dims.push({x0:xDress0, z0:zDress1 - 0.35, x1:xE, z1:zDress1 - 0.35, text:'드레스룸 1,500', vert:false});
     out.dims.push({x0:Math.min(seatFrontX, screenX), z0:screenZ + s.sofaW/2 - 0.15,
                    x1:Math.max(seatFrontX, screenX), z1:screenZ + s.sofaW/2 - 0.15,
