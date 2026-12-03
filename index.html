@@ -401,7 +401,7 @@ function computeLayout(st){
   room('현관', xW, zN0, xEnt1, zEnt1, TILE, 0.40);
   room('현관창고', xW, zStore0, xCare1, zStore1, TILE, 0.42);
   room('케어룸', xCare0, zN0, xCare1, zEnt1, CAREFLOOR, 0.46, xCare0 + 1.55, zN0 + 0.52);
-  room('알파룸', xAlpha0, zN0, xAlpha1, zAlpha1, WOOD, 0.46, xAlpha0 + 1.05, zN0 + 1.55);
+  room('알파룸', xAlpha0, zN0, xAlpha1, zAlpha1, WOOD, 0.46, xAlpha0 + 1.02, zN0 + 2.45);
   room('주방/식당 (확장)', xKitW0, zN0, xKitW1, zN, WOOD, 0.48, 8.70, 7.95);
   room('욕실2', xEast0, zBath2a, xHall2, zBath2b, '#cbc7bb', 0.42);
   room('파우더', xDress0, zPow0, xE, zPow1, TILE, 0.38);
@@ -1103,12 +1103,12 @@ function rebuild(){
   if (state.showLabels){
     for (i = 0; i < layout.labels.length; i++){
       var L = layout.labels[i];
-      var sp = makeTextSprite(L.text, L.size, '#243040', 'rgba(255,255,255,0.82)');
+      var sp = makeTextSprite(L.text, (L.size || 0.5) * 1.3, '#243040', 'rgba(255,255,255,0.85)');
       sp.position.set(L.x, 1.95, L.z);
       labelSpriteGroup.add(sp);
     }
     // 화면/소파 라벨
-    var s1 = makeTextSprite(layout.screen.type === 'screen' ? '빔프 스크린' : 'TV', 0.5, '#ffffff', 'rgba(20,26,34,0.85)');
+    var s1 = makeTextSprite(layout.screen.type === 'screen' ? '빔프 스크린' : 'TV', 0.62, '#ffffff', 'rgba(20,26,34,0.85)');
     s1.position.set(layout.screen.x, (layout.screen.y0 + layout.screen.y1) / 2 + 0.05, layout.screen.z + layout.screen.w / 2 + 0.55);
     labelSpriteGroup.add(s1);
   }
@@ -1124,7 +1124,7 @@ function rebuild(){
       } else {
         dimGroup.add(boxMesh(dm.x0, dm.x1, dm.z0 - 0.011, dm.z0 + 0.011, 0.02, 0.032, col, 'dimbase'));
       }
-      var tsp = makeTextSprite(dm.text, 0.30, '#04212e', dm.accent ? 'rgba(255,209,102,0.95)' : 'rgba(140,220,255,0.95)');
+      var tsp = makeTextSprite(dm.text, 0.40, '#04212e', dm.accent ? 'rgba(255,209,102,0.95)' : 'rgba(140,220,255,0.95)');
       tsp.position.set((dm.x0 + dm.x1) / 2, 0.42, (dm.z0 + dm.z1) / 2 + (dm.vert ? 0 : 0.30));
       dimGroup.add(tsp);
     }
@@ -1228,7 +1228,7 @@ function setView(kind, L){
     camState.theta = 0.62; camState.phi = 0.88; camState.radius = fitRadius(L, 1.05);
   } else if (kind === 'top'){
     camState.target = {x:cx, y:0.0, z:cz};
-    camState.theta = 0.0; camState.phi = 0.035; camState.radius = fitRadius(L, 1.0);
+    camState.theta = 0.0; camState.phi = 0.035; camState.radius = fitRadius(L, 1.20);
   } else if (kind === 'sofa'){
     var sideArt = (state.side === 'art');
     var eyeX = L.viewing.seatFrontX + (sideArt ? -0.10 : 0.10);
