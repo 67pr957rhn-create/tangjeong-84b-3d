@@ -501,7 +501,8 @@ function computeLayout(st){
 
   /* ---- 매트 ---- */
   if (s.matLiving)  out.mats.push({x0:xLiv0 + 0.02, x1:xArt - 0.02, z0:0.03, z1:zLiv - 0.02, name:'거실'});
-  if (s.matKitchen) out.mats.push({x0:xKitW0 + 0.03, x1:xKitW1 - 0.02, z0:zN0 + 0.02, z1:zN - 0.03, name:'주방'});
+  // 주방확장: 알파룸과 트인 한 공간이라 매트도 알파룸까지 이어 깐다
+  if (s.matKitchen) out.mats.push({x0:xAlpha0 + 0.04, x1:xKitW1 - 0.02, z0:zN0 + 0.02, z1:zN - 0.03, name:'주방'});
   if (s.matHall)    out.mats.push({x0:xBed2 + 0.10, x1:xBed1 - 0.10, z0:zH0 + 0.06, z1:zH1 - 0.06, name:'복도'});
 
   /* =====================================================================
